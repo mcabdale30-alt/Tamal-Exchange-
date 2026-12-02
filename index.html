@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tamal Exchange</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InRtbGciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyRUNDNzEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjY4QjMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNyIgZmlsbD0idXJsKCN0bWxnKSIvPjxwYXRoIGQ9Ik0xNyAxNmgzME0zMiAxNnYyMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0yMCA0NGgyNG0tNS00IDUgNC01IDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik00NCA1M0gyMG01LTQtNSA0IDUgNCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+PC9zdmc+">
+<style>
+  :root {
+    --hdr: #05304F;
+    --bg: #161B24;
+    --page: #0F141B;
+    --card: #1B2432;
+    --card2: #212C3C;
+    --line: #2A3546;
+    --text: #EAF0F7;
+    --muted: #8FA0B5;
+    --green: #2ECC71;
+    --blue: #1668B3;
+    --idle: #1A2C48;
+    --amber: #F0B429;
+    --red: #EF6A6A;
+    --font: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--page); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ===== Customer shell ===== */
+  body.cust #app { width: min(480px, 100%); min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; padding-bottom: 120px; box-shadow: 0 0 0 1px #1d2633; }
+  .hdr { background: var(--hdr); padding: 26px 22px 24px; display: grid; grid-template-columns: 64px 1fr 54px; gap: 14px; align-items: center; }
+  .avatar { width: 62px; height: 62px; border-radius: 50%; border: 2.5px solid var(--green); display: grid; place-items: center; color: #B9C6D3; background: #0b2a43; }
+  .avatar svg { width: 34px; height: 34px; fill: currentColor; stroke: none; }
+  .hello { text-align: center; min-width: 0; }
+  .hello .h1 { font-size: 24px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hello .h1 .g { color: var(--green); font-weight: 500; }
+  .hello .h2 { font-size: 18px; margin-top: 2px; }
+  .bell { width: 54px; height: 54px; border-radius: 14px; border: 0; background: #1E4B6E; color: #D5E2EE; display: grid; place-items: center; position: relative; }
+  .bell .dotn { position: absolute; top: 10px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); border: 2px solid #1E4B6E; }
+  .ttl { background: var(--hdr); padding: 28px 22px; font-size: 24px; font-weight: 700; text-align: center; }
+  .scr { padding: 24px 22px 0; }
+  .total { text-align: center; margin: 6px 0 22px; }
+  .total .l { color: var(--muted); font-size: 22px; }
+  .total .a { font-size: 26px; font-weight: 600; margin-top: 4px; }
+
+  .xwrap { position: relative; display: grid; gap: 10px; }
+  .xcard { background: var(--card); border-radius: 34px; padding: 24px 26px 30px; min-height: 134px; }
+  .xcard .lb { font-size: 19px; color: #D5DEE9; margin-bottom: 14px; }
+  .xrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sel { position: relative; display: flex; align-items: center; gap: 12px; }
+  .sel select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; font-size: 21px; font-weight: 700; padding: 8px 30px 8px 0; width: 168px; text-overflow: ellipsis; }
+  .sel select option { background: var(--card); color: var(--text); font-weight: 500; }
+  .sel .chev { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; width: 24px; height: 24px; }
+  .mi { display: inline-grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 15px; flex: none; letter-spacing: -.02em; }
+  .amt { width: 46%; min-width: 0; background: transparent; border: 0; text-align: right; font-size: 24px; font-weight: 700; padding: 6px 4px; }
+  .amt::placeholder { color: #9aa8ba; opacity: .9; }
+  .out { width: 46%; text-align: right; font-size: 24px; font-weight: 700; padding-right: 4px; overflow: hidden; text-overflow: ellipsis; }
+  .swapbtn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 82px; height: 82px; border-radius: 50%; background: #11161D; border: 0; display: grid; place-items: center; }
+  .swapbtn span { width: 58px; height: 58px; border-radius: 50%; border: 1px solid #3a4658; display: grid; place-items: center; background: #1a212c; color: #fff; transition: transform .35s ease; }
+  .swapbtn.turned span { transform: rotate(180deg); }
+  .swapbtn svg { width: 30px; height: 30px; }
+  .go { display: block; width: 100%; height: 66px; border-radius: 24px; border: 0; margin-top: 28px; background: var(--idle); color: #A5B3C6; font-size: 21px; font-weight: 500; transition: background .2s, color .2s; }
+  .go.ready { background: var(--blue); color: #fff; font-weight: 700; }
+  .go:disabled { cursor: not-allowed; }
+  .go.alt { background: transparent; border: 1.5px solid var(--line); color: var(--text); font-weight: 500; margin-top: 12px; height: 56px; font-size: 18px; }
+  .go.wa { background: #1FAF54; color: #fff; font-weight: 700; margin-top: 12px; height: 56px; font-size: 18px; }
+  .sum { background: var(--card); border-radius: 30px; padding: 6px 24px; margin-top: 26px; }
+  .sum .r { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 0; font-size: 20px; }
+  .sum .r + .r { border-top: 2px solid #2c3747; }
+  .sum .r span:first-child { color: #A9B6C7; }
+  .sum .r b { font-weight: 700; font-size: 22px; white-space: nowrap; }
+  .badge { display: inline-block; margin-left: 8px; padding: 4px 12px; border-radius: 8px; background: #17372F; color: #CFE9DF; font-size: 17px; }
+  .rate { text-align: center; color: var(--muted); font-size: 15px; margin-top: 14px; }
+
+  .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(480px, 100%); height: 88px; background: var(--bg); border-top: 1px solid #222c3a; display: grid; grid-template-columns: 1fr 1fr 1.1fr 1fr 1fr; align-items: end; padding: 0 6px 10px; z-index: 10; }
+  .nav button { background: none; border: 0; color: var(--muted); display: grid; justify-items: center; gap: 4px; font-size: 16px; padding: 6px 0; }
+  .nav button svg { width: 32px; height: 32px; }
+  .nav button.on { color: var(--text); }
+  .nav .fab { width: 84px; height: 84px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; margin: 0 auto 8px; border: 7px solid #162131; box-shadow: 0 0 0 1px #243247; align-self: end; transform: translateY(-14px); padding: 0; }
+  .nav .fab svg { width: 38px; height: 38px; }
+  .nav .fab.on { background: #1B7BD0; }
+
+  /* generic bits */
+  .chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .chip.amber { background: #3A2F10; color: var(--amber); }
+  .chip.blue { background: #12304F; color: #7DB6F0; }
+  .chip.green { background: #12372A; color: var(--green); }
+  .chip.red { background: #3C1D22; color: var(--red); }
+  .chip.grey { background: #263142; color: #B2C0D2; }
+  .list { display: grid; gap: 10px; }
+  .oi { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; background: var(--card); border: 0; border-radius: 22px; }
+  .oi-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .oi-l small { display: block; color: var(--muted); font-size: 13px; }
+  .oi b { font-size: 17px; }
+  .oi-r { display: grid; justify-items: end; gap: 6px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 20px; font-size: 18px; }
+  .panel-card { background: var(--card); border-radius: 26px; padding: 22px; display: grid; gap: 14px; margin-bottom: 14px; }
+  .fl { display: block; font-size: 15px; color: #B7C4D5; margin: 0 0 6px; font-weight: 500; }
+  .inp, .txt, .slct { width: 100%; padding: 15px 16px; border-radius: 16px; border: 1.5px solid var(--line); background: #131a24; font-size: 17px; }
+  .inp:focus, .txt:focus, .slct:focus { outline: none; border-color: var(--green); }
+  .txt { min-height: 88px; resize: vertical; }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .err { color: var(--red); font-size: 14px; min-height: 18px; margin-top: 6px; }
+  .btn { padding: 13px 18px; border-radius: 14px; border: 0; background: var(--blue); color: #fff; font-weight: 600; font-size: 15px; }
+  .btn.ghost { background: transparent; border: 1.5px solid var(--line); color: var(--text); }
+  .btn.ok { background: #1B7F4D; }
+  .btn.bad { background: #8A3040; }
+  .btn.sm { padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  details { border-top: 1px solid var(--line); }
+  details summary { padding: 16px 0; cursor: pointer; font-weight: 600; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details p { color: var(--muted); padding-bottom: 16px; }
+
+  /* sheet */
+  #sheet { position: fixed; inset: 0; z-index: 50; display: none; }
+  #sheet.on { display: block; }
+  #sheet .back { position: absolute; inset: 0; background: rgba(5, 9, 14, .7); }
+  #sheet .panel { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(520px, 100%); max-height: 92vh; overflow: auto; background: var(--card); border-radius: 30px 30px 0 0; padding: 26px 22px 30px; }
+  #sheet h3 { font-size: 22px; margin-bottom: 14px; }
+  .rows .r { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid #2c3747; font-size: 16px; }
+  .rows .r span:first-child { color: #A9B6C7; flex: none; }
+  .rows .r b { text-align: right; word-break: break-all; font-weight: 600; }
+  .instr { background: #122332; border: 1px solid #214563; border-radius: 18px; padding: 16px; margin: 16px 0 6px; }
+  .instr b { display: block; margin-bottom: 6px; }
+  .copyrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .copyrow code { flex: 1; background: #0e1620; border-radius: 10px; padding: 10px 12px; word-break: break-all; font-size: 15px; }
+  #toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%) translateY(-120px); background: #10261C; color: #CFF5DF; border: 1px solid #1f5a3b; padding: 12px 20px; border-radius: 14px; z-index: 80; transition: transform .3s ease; max-width: 92vw; font-weight: 500; }
+  #toast.on { transform: translateX(-50%) translateY(0); }
+
+  /* ===== Admin ===== */
+  body.admin #app { width: min(1240px, 100% - 32px); margin: 0 auto; padding: 22px 0 60px; }
+  .atop { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .atop h1 { font-size: 24px; }
+  .atop h1 small { color: var(--muted); font-weight: 500; font-size: 16px; margin-left: 8px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .tabs button { background: none; border: 0; padding: 12px 16px; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button.on { color: var(--text); border-bottom-color: var(--green); }
+  .tabs .cnt { background: var(--amber); color: #2a1f00; border-radius: 999px; padding: 1px 8px; font-size: 12px; margin-left: 6px; font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat { background: var(--card); border-radius: 20px; padding: 18px 20px; }
+  .stat small { color: var(--muted); display: block; margin-bottom: 4px; }
+  .stat b { font-size: 28px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .bar .inp { width: 260px; padding: 10px 14px; }
+  .pill { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-size: 14px; }
+  .pill.on { background: var(--card2); border-color: var(--green); }
+  .tw { overflow-x: auto; background: var(--card); border-radius: 20px; }
+  table { width: 100%; border-collapse: collapse; min-width: 980px; }
+  th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #2a3546; font-size: 15px; vertical-align: middle; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  tbody tr[data-oid], tbody tr[data-cust] { cursor: pointer; }
+  tbody tr:hover { background: #1f2a3a; }
+  td small { color: var(--muted); display: block; }
+  .login { width: min(400px, 100%); margin: 14vh auto 0; background: var(--card); border-radius: 28px; padding: 30px; display: grid; gap: 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .note { background: #2a2410; border: 1px solid #5a4a14; color: #F2DFA0; padding: 12px 16px; border-radius: 14px; font-size: 14px; margin-bottom: 18px; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sec { font-size: 18px; margin: 6px 0 4px; }
+
+  [hidden] { display: none !important; }
+  .logosvg { display: inline-block; flex: none; }
+  .logosvg svg { width: 100%; height: 100%; display: block; }
+  .logoimg { object-fit: contain; border-radius: 22%; flex: none; }
+  .brandhdr { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 30px 22px 26px; }
+  .welcome { color: #C9D5E3; line-height: 1.65; margin-top: 8px; font-size: 17px; }
+  .wcard { background: var(--card); border-radius: 24px; padding: 18px; margin-bottom: 14px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .wcard h4 { margin: 0 0 6px; font-size: 17px; }
+  .wcard p { margin: 0; color: #B7C4D5; font-size: 15px; line-height: 1.55; }
+  .remember { display: flex; align-items: center; gap: 14px; background: #131a24; border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; }
+  .remember .avatar { width: 48px; height: 48px; flex: none; }
+  .remember .avatar svg { width: 26px; height: 26px; }
+  .remember small { display: block; color: var(--muted); }
+  .colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .colors input[type=color] { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; background: #131a24; padding: 3px; cursor: pointer; }
+  .total { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; margin: 2px 0 20px; }
+  .medal { width: 62px; height: 78px; flex: none; }
+  .limits { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; padding: 18px 22px; border-radius: 26px; background: #17302A; color: #B9CFC8; font-size: 17px; transition: background .2s; }
+  .limits b { color: #fff; font-size: 20px; }
+  .limits.bad { background: #43202A; color: #F0B9C0; }
+  .limit { text-align: center; margin: 10px 0 0; }
+  .uic { position: relative; display: inline-block; flex: none; }
+  .nb { position: absolute; right: -4px; bottom: -3px; width: 46%; height: 46%; border-radius: 50%; border: 2px solid var(--card); display: grid; place-items: center; }
+  .nb svg { width: 82%; height: 82%; }
+  .msgb { padding: 14px 16px; border-radius: 16px; margin-bottom: 14px; font-weight: 500; }
+  .msgb.ok { background: #12372A; color: #9BE8BD; border: 1px solid #1f5a3b; }
+  .msgb.bad { background: #3C1D22; color: #F5B5B5; border: 1px solid #6b2a33; }
+  .msgb.info { background: #12304F; color: #9CC8F5; border: 1px solid #214563; }
+  .oi { flex-wrap: wrap; }
+  .oi-msg { width: 100%; font-size: 14px; padding: 10px 12px; border-radius: 12px; margin-top: 2px; }
+  .oi-msg.ok { background: #12372A; color: #9BE8BD; }
+  .oi-msg.bad { background: #3C1D22; color: #F5B5B5; }
+  .oi-msg.info { background: #12304F; color: #9CC8F5; }
+  .ud { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-right: 8px; }
+  .cd { text-align: center; background: #122332; border: 1px solid #214563; border-radius: 20px; padding: 12px; margin-bottom: 16px; }
+  .cd small { color: var(--muted); }
+  .cd b { display: block; font-size: 42px; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .cd.low b { color: var(--red); }
+  .wrapc { max-width: 170px; word-break: break-all; }
+  .copyrow code.ussd { white-space: nowrap; overflow-x: auto; font-size: 15px; }
+  .slct option { background: var(--card); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border-radius: 18px; padding: 5px; margin-bottom: 18px; }
+  .seg button { border: 0; background: transparent; padding: 13px; border-radius: 14px; color: var(--muted); font-weight: 600; font-size: 16px; }
+  .seg button.on { background: var(--blue); color: #fff; }
+  .li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .lim { flex: 1; min-width: 0; }
+  .lim small { display: block; color: var(--muted); word-break: break-all; }
+  .sec2 { font-size: 18px; margin: 22px 4px 10px; }
+  .chk { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: #B7C4D5; font-size: 15px; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--green); }
+  .dest { margin-top: 10px; }
+  .grp { margin: 24px 4px 0; font-weight: 700; color: var(--green); font-size: 15px; }
+  .limit { text-align: center; margin: 12px 0 0; min-height: 0; }
+  .li { flex-wrap: wrap; }
+  .lib { width: 100%; display: flex; gap: 8px; padding-left: 48px; flex-wrap: wrap; }
+  .prev { display: block; width: 100%; max-height: 200px; object-fit: cover; border-radius: 14px; margin-top: 10px; }
+  .kimgs figure { margin: 10px 0; }
+  .kimgs img { width: 100%; max-height: 240px; object-fit: contain; background: #0b1017; border-radius: 12px; cursor: zoom-in; }
+  .kimgs img.big { max-height: none; cursor: zoom-out; }
+  .kimgs figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .kimgs a { color: var(--green); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 12px; align-items: end; }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 380px) {
+    .xcard { padding: 20px 18px 26px; }
+    .sel select { width: 128px; font-size: 18px; }
+    .amt, .out { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="cust">
+<div id="app"></div>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   Tamal Exchange: customer app + admin panel (single file)
+   Storage adapter: window.storage (Claude artifacts), else
+   localStorage. For a real website replace Store with a
+   backend (Firebase / Supabase / your own API).
+   ========================================================= */
+const METHODS = ["EVC Plus", "ZAAD", "eDahab", "Sahal"];
+const NETS = ["TRC20", "BEP20", "ERC20", "Polygon"];
+const DEFAULTS = {
+  buyRate: 1, sellRate: 1, feePct: 0, minUsd: 5, dailyMaxUsd: 12000, ratesAt: 0,
+  ussd: { "EVC Plus": "*712*{number}*{amount}#", "ZAAD": "", "eDahab": "", "Sahal": "" },
+  theme: { brand: "Tamal Exchange", logo: "", blue: "#1668B3", green: "#2ECC71", hdr: "#05304F" },
+  welcome: {
+    title: "Macmiil qaaliya, ku soo dhawoow Tamal",
+    text: "Waa meesha aad ka sameyn lahayd sarifkaaga lacagaha dhijitaalka ah.\n\nHaddii aad wax cilad ah dareento ama qabad ku qabsato, fadlan si degdeg ah u taabo Support, si toos ah nagala soo xiriir WhatsApp.\n\nTamal ka dhig wehelkaaga isku badalka. Mahadsanid."
+  },
+  whatsapp: "252619137288", phone: "+252 61 9137288",
+  hours: "9:00 subaxnimo – 10:00 habeenimo",
+  receive: { "EVC Plus": "", "ZAAD": "", "eDahab": "", "Sahal": "", "TRC20": "", "BEP20": "", "ERC20": "", "Polygon": "" }
+};
+const ST = { pending: ["Sugaya bixinta", "amber"], paid: ["Waa la hubinayaa", "blue"], completed: ["Dhammaaday", "green"], rejected: ["La diiday", "red"], cancelled: ["La joojiyay", "grey"], expired: ["Waqtigii wuu dhamaaday", "grey"] };
+const KYC_ST = { none: ["Lama dhiibin", "grey"], submitted: ["La dhiibay", "blue"], verified: ["La xaqiijiyay", "green"], rejected: ["La diiday", "red"] };
+const MI = { "EVC Plus": ["EVC+", "#10B34A"], "ZAAD": ["ZD", "#E8731A"], "eDahab": ["eD", "#C99700"], "Sahal": ["SH", "#7B4FD6"], "USDT": ["₮", "#1B9A74"] };
+
+const IC = {
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.200 4.200-6.200 8.500-6.200s7.700 2 8.500 6.200z"/></svg>',
+  bell: '<svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21h4"/></svg>',
+  swap: '<svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg>',
+  account: '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M8 10v5M5.500 12.500h5"/><circle cx="16" cy="12.500" r="1.200"/></svg>',
+  history: '<svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h4"/><circle cx="16" cy="17" r="3.500" fill="#161B24"/><path d="M16 15.500V17l1 .8"/></svg>',
+  kyc: '<svg class="i" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="2.500"/><path d="M7.500 17c.8-2 2.500-3 4.500-3s3.700 1 4.500 3"/></svg>',
+  support: '<svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/><path d="M19 20c0 1-2 2-5 2"/></svg>',
+  chev: '<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>'
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const norm = (p) => String(p || "").replace(/\D/g, "");
+const fmt = (n, cur) => cur === "USD" ? "$ " + n.toFixed(2) : n.toFixed(2) + " USDT";
+const fmtDate = (t) => new Date(t).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+const waNum = (p) => { const d = norm(p); return d.startsWith("252") ? d : "252" + d.replace(/^0+/, ""); };
+const chip = (s) => `<span class="chip ${ST[s][1]}">${ST[s][0]}</span>`;
+const mIcon = (n, sz = 40) => `<span class="mi" style="--c:${MI[n][1]};width:${sz}px;height:${sz}px;font-size:${n === "EVC Plus" ? sz * .3 : sz * .42}px">${MI[n][0]}</span>`;
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+function copyText(txt) {
+  const done = () => toast("La koobiyeeyay");
+  const fallback = () => {
+    try { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); const ok = document.execCommand("copy"); t.remove(); ok ? done() : toast("Koobi samee gacanta"); }
+    catch (e) { toast("Koobi samee gacanta"); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+}
+function readImg(file, max = 900, q = 0.72, type = "image/jpeg") {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL(type, q));
+      };
+      img.onerror = rej; img.src = fr.result;
+    };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+const dayKey = (t) => new Date(t).toLocaleDateString("en-CA", { timeZone: "Africa/Mogadishu" });
+const usedToday = (orders) => { const k = dayKey(Date.now()); return orders.filter((o) => !["cancelled", "rejected", "expired"].includes(eff(o)) && dayKey(o.createdAt) === k).reduce((x, o) => x + o.usdValue, 0); };
+const cp = (v) => v ? `<button class="btn sm ghost" data-copy="${esc(v)}">Koobi</button>` : "";
+const cr = (label, val) => `<div class="r"><span>${label}</span><b>${esc(val)}${val && val !== "—" ? ` <button class="btn sm ghost" data-copy="${esc(val)}">Koobi</button>` : ""}</b></div>`;
+let sheetTimer = null, logoPending = null;
+const DEFAULT_LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ECC71"/><stop offset="1" stop-color="#1668B3"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#tmlg)"/><path d="M17 16h30M32 16v20" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M20 44h24m-5-4 5 4-5 4" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M44 53H20m5-4-5 4 5 4" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+const logoHtml = (S, size = 40) => S && S.theme && S.theme.logo
+  ? `<img class="logoimg" src="${esc(S.theme.logo)}" style="width:${size}px;height:${size}px" alt="Logo">`
+  : `<span class="logosvg" style="width:${size}px;height:${size}px">${DEFAULT_LOGO}</span>`;
+function applyTheme(S) {
+  const t = (S && S.theme) || DEFAULTS.theme, r = document.documentElement.style, ok = (c, d) => /^#[0-9a-f]{6}$/i.test(c || "") ? c : d;
+  r.setProperty("--blue", ok(t.blue, DEFAULTS.theme.blue)); r.setProperty("--green", ok(t.green, DEFAULTS.theme.green)); r.setProperty("--hdr", ok(t.hdr, DEFAULTS.theme.hdr));
+}
+const eff = (o) => (o.status === "pending" && o.expiresAt && Date.now() > o.expiresAt) ? "expired" : o.status;
+const localNum = (v) => { let d = norm(v); if (d.startsWith("252") && d.length > 9) d = d.slice(3); return d.replace(/^0+/, ""); };
+const ussdFor = (S, method, amount) => { const tpl = (S.ussd && S.ussd[method]) || "", n = localNum(S.receive[method]); return tpl && n ? tpl.replace("{number}", n).replace("{amount}", String(+Number(amount).toFixed(2))) : ""; };
+const money = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const BADGE = {
+  TRC20: ["#EB0029", '<path d="M3.500 4.500 12.500 6.500 8 12.500z" fill="#fff"/>'],
+  BEP20: ["#F0B90B", '<path d="M8 3l5 5-5 5-5-5z" fill="none" stroke="#fff" stroke-width="1.700"/>'],
+  ERC20: ["#627EEA", '<path d="M8 2.500l4 5.500-4 2.200L4 8z" fill="#fff"/><path d="M8 11l4-2.200L8 14 4 8.800z" fill="#fff" opacity=".7"/>'],
+  Polygon: ["#8247E5", '<path d="M8 3l4.300 2.500v5L8 13l-4.300-2.500v-5z" fill="none" stroke="#fff" stroke-width="1.600"/>']
+};
+const usdtIcon = (net, sz = 40) => { const b = BADGE[net] || BADGE.TRC20; return `<span class="uic" style="width:${sz}px;height:${sz}px">${mIcon("USDT", sz)}<span class="nb" style="background:${b[0]}"><svg viewBox="0 0 16 16" aria-hidden="true">${b[1]}</svg></span></span>`; };
+const MEDAL = '<svg class="medal" viewBox="0 0 64 80" aria-hidden="true"><path d="M14 40 4 72l14-6 8 12 8-34z" fill="#1E4FA8"/><path d="M50 40l10 32-14-6-8 12-8-34z" fill="#2B63C8"/><circle cx="32" cy="28" r="25" fill="#C98F12"/><circle cx="32" cy="28" r="20" fill="#F3C84B" stroke="#B9850F" stroke-width="2"/><text x="32" y="38" text-anchor="middle" font-size="26" font-weight="800" fill="#A56F05" font-family="Inter,Arial,sans-serif">1</text></svg>';
+const MSG = {
+  paid: ["info", (o, r) => `Bixintaada dalabka ${o.id} waa la helay, waa la hubinayaa.${r ? " " + r : ""}`],
+  completed: ["ok", (o, r) => `Dalabkaaga ${o.id} waa la aqbalay oo waa la dhammaystiray. Mahadsanid!${r ? " " + r : ""}`],
+  rejected: ["bad", (o, r) => `Dalabkaaga ${o.id} waa la diiday.${r ? " Sababta: " + r : ""}`]
+};
+const maskPhone = (p) => { const d = norm(p); return d.length > 4 ? "••• ••• " + d.slice(-3) : d; };
+const addrOk = (net, a) => net === "TRC20" ? /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a) : /^0x[a-fA-F0-9]{40}$/.test(a);
+const short = (a) => a.length > 18 ? a.slice(0, 8) + "…" + a.slice(-6) : a;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+/* ---------- storage: server API ---------- */
+// Haddii bogagga lagu daabaco GitHub Pages, halkan geli link-ga Render, tusaale: "https://magacaaga.onrender.com" (gal la'aan /).
+// Haddii bogagga uu server-ku bixiyo, ka tag madhan.
+const API_BASE = "";
+const API = {
+  token: "", onAuthFail: null, lastFail: 0,
+  async call(method, path, body) {
+    const r = await fetch(API_BASE + path, { method, headers: { "Content-Type": "application/json", ...(API.token ? { Authorization: "Bearer " + API.token } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    let data = null; try { data = await r.json(); } catch (e) {}
+    if (!r.ok) {
+      if (r.status === 401 && API.token && API.onAuthFail && Date.now() - API.lastFail > 3000) { API.lastFail = Date.now(); API.onAuthFail(); }
+      throw Object.assign(new Error((data && data.error) || "Khalad ayaa dhacay."), { status: r.status });
+    }
+    return data;
+  }
+};
+const Store = {
+  lastError: "",
+  async get(k, shared = true) {
+    if (!shared) { try { const v = localStorage.getItem("p:" + k); return v == null ? null : JSON.parse(v); } catch (e) { return null; } }
+    try { const r = await API.call("GET", "/api/kv?key=" + encodeURIComponent(k)); return r.value ?? null; } catch (e) { return null; }
+  },
+  async set(k, v, shared = true) {
+    if (!shared) { try { localStorage.setItem("p:" + k, JSON.stringify(v)); } catch (e) {} return v; }
+    try { const r = await API.call("PUT", "/api/kv", { key: k, value: v }); Store.lastError = ""; return r.value; }
+    catch (e) { Store.lastError = e.message; return null; }
+  },
+  async del(k, shared = true) {
+    if (!shared) { try { localStorage.removeItem("p:" + k); } catch (e) {} return; }
+    try { await API.call("DELETE", "/api/kv?key=" + encodeURIComponent(k)); } catch (e) {}
+  },
+  async many(prefix) { try { const r = await API.call("GET", "/api/kv/many?prefix=" + encodeURIComponent(prefix)); return r.items || []; } catch (e) { return []; } }
+};
+async function loadSettings() {
+  const s = await Store.get("settings") || {};
+  return { ...DEFAULTS, ...s, receive: { ...DEFAULTS.receive, ...(s.receive || {}) }, ussd: { ...DEFAULTS.ussd, ...(s.ussd || {}) }, theme: { ...DEFAULTS.theme, ...(s.theme || {}) }, welcome: { ...DEFAULTS.welcome, ...(s.welcome || {}) } };
+}
+async function loadMany(prefix) {
+  return (await Store.many(prefix)).filter(Boolean);
+}
+function calc(amount, dir, S) {
+  const fee = amount * S.feePct / 100;
+  const net = Math.max(amount - fee, 0);
+  const out = dir === "buy" ? (S.buyRate > 0 ? net / S.buyRate : 0) : net * S.sellRate;
+  const usd = dir === "buy" ? amount : amount * S.sellRate;
+  return { fee, net, out, usd };
+}
+
+/* ---------- sheet ---------- */
+function sheet(html, opts = {}) {
+  clearInterval(sheetTimer); C.openKey = "";
+  const r = $("#sheet");
+  r.innerHTML = `<div class="back"></div><div class="panel" role="dialog" aria-modal="true">${html}</div>`;
+  r.classList.add("on");
+  if (!opts.lock) r.querySelector(".back").onclick = closeSheet;
+  r.dataset.lock = opts.lock ? "1" : "";
+}
+function closeSheet() { clearInterval(sheetTimer); C.openKey = ""; const r = $("#sheet"); r.classList.remove("on"); r.innerHTML = ""; }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#sheet").dataset.lock) closeSheet(); });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-copy]"); if (b) copyText(b.dataset.copy);
+  const im = e.target.closest(".kimgs img"); if (im) im.classList.toggle("big");
+});
+
+// URL-ka sirta ah ee maamulka: link-gaaga + ADMIN_ROUTE. Beddel koodhkan haddii aad rabto.
+const ADMIN_ROUTE = "#tx-maamul-7k3q";
+/* =========================================================
+   CUSTOMER APP
+   ========================================================= */
+const C = { tab: "home", dir: "buy", mobile: "EVC Plus", net: "TRC20", amount: "", profile: null, S: DEFAULTS, orders: [], kyc: null, link: { mobiles: [], wallets: [] }, prefer: { mobile: "", wallet: "" }, notified: new Set(), openKey: "", openSig: "", kycImg: { id: "", self: "" }, authTab: "login" };
+let pollT = null;
+
+async function custStart() {
+  API.onAuthFail = () => logout();
+  API.token = (await Store.get("token", false)) || "";
+  C.profile = null;
+  if (API.token) {
+    try { const me = await API.call("GET", "/api/me"); C.profile = me.profile; await Store.set("profile", C.profile, false); }
+    catch (e) { API.token = ""; await Store.del("token", false); await Store.del("profile", false); }
+  }
+  if (!C.profile) { renderAuth(); return; }
+  await loadMyData();
+  C.orders.forEach((o) => o.msg && C.notified.add(o.id + o.msg.t));
+  renderCust();
+  pollT = setInterval(pollCust, 8000);
+}
+async function expireOrders() {
+  for (const o of C.orders) {
+    if (eff(o) === "expired") {
+      const f = await Store.get(o.key);
+      let g = f;
+      if (f && f.status === "pending") { f.status = "expired"; (f.history = f.history || []).push({ t: Date.now(), s: "expired" }); g = (await Store.set(f.key, f)) || f; }
+      if (g) Object.assign(o, g);
+    }
+  }
+}
+async function loadMyData() {
+  if (!C.profile) { C.orders = []; C.kyc = null; C.link = { mobiles: [], wallets: [] }; return; }
+  const p = norm(C.profile.phone);
+  C.orders = (await loadMany(`order:${p}:`)).sort((a, b) => b.createdAt - a.createdAt);
+  await expireOrders();
+  C.kyc = await Store.get(`kyc:${p}`);
+  const l = await Store.get(`link:${p}`);
+  C.link = { mobiles: (l && l.mobiles) || [], wallets: (l && l.wallets) || [] };
+}
+async function saveLink() {
+  const r = await Store.set(`link:${norm(C.profile.phone)}`, { phone: C.profile.phone, mobiles: C.link.mobiles, wallets: C.link.wallets });
+  if (!r) { toast(Store.lastError || "Lama kaydin karin, isku day mar kale"); await loadMyData(); return false; }
+  C.link = { mobiles: r.mobiles || [], wallets: r.wallets || [] };
+  return true;
+}
+function updateDot() {
+  const b = $("#bell"); if (!b) return;
+  const on = C.orders.some((o) => (o.msg && !o.msg.read) || ["pending", "paid"].includes(eff(o)));
+  const d = b.querySelector(".dotn");
+  if (on && !d) b.insertAdjacentHTML("beforeend", '<span class="dotn"></span>'); if (!on && d) d.remove();
+}
+async function pollCust() {
+  if (!C.profile) return;
+  C.S = await loadSettings(); applyTheme(C.S);
+  await loadMyData();
+  C.orders.forEach((o) => { if (o.msg && !o.msg.read && !C.notified.has(o.id + o.msg.t)) { C.notified.add(o.id + o.msg.t); toast(o.msg.text); } });
+  if ($("#sheet").classList.contains("on") && C.openKey) {
+    const o = C.orders.find((x) => x.key === C.openKey);
+    if (o && eff(o) + (o.msg ? o.msg.t : 0) !== C.openSig) openOrder(C.openKey);
+  } else if (!$("#sheet").classList.contains("on")) {
+    if (C.tab === "history") renderCust();
+  }
+  if (C.tab === "home") { updateCalc(); updateDot(); }
+  if (C.tab === "kyc" && C.kyc && C.kyc.status === "submitted") renderCust();
+}
+function greet() { const h = new Date().getHours(); return h < 12 ? "Subax wanaagsan" : h < 18 ? "Galab wanaagsan" : "Habeen wanaagsan"; }
+function totalDone() { return C.orders.filter((o) => o.status === "completed").reduce((s, o) => s + o.usdValue, 0); }
+
+function homeView() {
+  const buy = C.dir === "buy";
+  const mob = `<div class="sel">${mIcon(C.mobile)}<select id="selMobile" aria-label="Qaabka mobile money">${METHODS.map((m) => `<option ${m === C.mobile ? "selected" : ""}>${m}</option>`).join("")}</select>${IC.chev}</div>`;
+  const usd = `<div class="sel">${usdtIcon(C.net)}<select id="selNet" aria-label="Shabakadda USDT">${NETS.map((n) => `<option value="${n}" ${n === C.net ? "selected" : ""}>USDT ${n}</option>`).join("")}</select>${IC.chev}</div>`;
+  const dot = C.orders.some((o) => (o.msg && !o.msg.read) || ["pending", "paid"].includes(eff(o)));
+  return `
+  <header class="hdr">
+    <div class="avatar" aria-hidden="true">${IC.user}</div>
+    <div class="hello"><div class="h1"><span class="g">Salaama</span> ${esc(C.profile ? C.profile.name.split(" ")[0] : "")}</div><div class="h2">${greet()}</div></div>
+    <button class="bell" id="bell" aria-label="Dalabaadkayga">${IC.bell}${dot ? '<span class="dotn"></span>' : ""}</button>
+  </header>
+  <div class="scr">
+    <div class="total">${MEDAL}<div><div class="l">Wadarta Isweydaarsiga</div><div class="a">$ ${money(totalDone())}</div></div></div>
+    <div class="xwrap">
+      <div class="xcard">
+        <div class="lb">Waxaad bixin</div>
+        <div class="xrow">${buy ? mob : usd}<input class="amt" id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="00.00" value="${esc(C.amount)}" aria-label="Qadarka aad bixinayso"></div>
+      </div>
+      <button class="swapbtn ${buy ? "" : "turned"}" id="swap" aria-label="Beddel jihada"><span>${IC.swap}</span></button>
+      <div class="xcard">
+        <div class="lb">Waxaad helee</div>
+        <div class="xrow">${buy ? usd : mob}<div class="out" id="outAmt">0.00</div></div>
+      </div>
+    </div>
+    <div class="limits" id="limits"><span>Min: <b>${money(C.S.minUsd)} USD</b></span><span>Max: <b>${money(C.S.dailyMaxUsd)} USD</b></span></div>
+    <p class="err limit" id="limitMsg"></p>
+    <button class="go" id="go" disabled>Isdhaafsi</button>
+    <div class="sum">
+      <div class="r"><span>Qaddarka</span><b id="sumAmt">$ 0.00</b></div>
+      <div class="r"><span>Khidmadda Adeegga <span class="badge" id="feeBadge">0.00</span></span><b id="sumFee">$ 0.00</b></div>
+      <div class="r"><span>Qaddarka saafiga</span><b id="sumNet">$ 0.00</b></div>
+    </div>
+    <p class="rate" id="rateLine"></p>
+  </div>`;
+}
+function limitState(r) {
+  const S = C.S, used = usedToday(C.orders), left = Math.max(S.dailyMaxUsd - used, 0);
+  if (r.usd < S.minUsd) return { ok: false, left, msg: `Qiimaha ugu yar ee isweydaarsiga waa $${money(S.minUsd)} (hadda $${money(r.usd)}).` };
+  if (r.usd > left) return { ok: false, left, msg: `Xadka maalinlaha ah waa $${money(S.dailyMaxUsd)}. Maanta waxaad weli isticmaali kartaa $${money(left)}.` };
+  return { ok: true, left };
+}
+function updateCalc() {
+  if (C.tab !== "home" || !$("#outAmt")) return;
+  const a = num(C.amount), r = calc(a, C.dir, C.S), cur = C.dir === "buy" ? "USD" : "USDT", st = limitState(r);
+  $("#outAmt").textContent = a > 0 ? r.out.toFixed(2) : "0.00";
+  $("#sumAmt").textContent = fmt(a, cur);
+  $("#sumFee").textContent = fmt(r.fee, cur);
+  $("#sumNet").textContent = fmt(r.net, cur);
+  $("#feeBadge").textContent = Number(C.S.feePct).toFixed(2) + "%";
+  $("#rateLine").textContent = `1 USDT = $ ${(C.dir === "buy" ? C.S.buyRate : C.S.sellRate).toFixed(2)} · Maanta hadhay $${money(st.left)}`;
+  const bad = a > 0 && !st.ok;
+  $("#limitMsg").textContent = bad ? st.msg : "";
+  $("#limits").classList.toggle("bad", bad);
+  const ready = a > 0 && st.ok;
+  $("#go").classList.toggle("ready", ready);
+  $("#go").disabled = !ready;
+}
+function historyView() {
+  const list = C.orders.map((o) => {
+    const cur = o.dir === "buy" ? "USD" : "USDT", st = eff(o), unread = o.msg && !o.msg.read;
+    return `<button class="oi" data-order="${esc(o.key)}">
+      <div class="oi-l">${mIcon(o.mobile, 38)}<div><b>${o.dir === "buy" ? "Doolar → USDT" : "USDT → Doolar"}</b><small>${fmtDate(o.createdAt)} · ${esc(o.id)}</small></div></div>
+      <div class="oi-r"><b>${fmt(o.amountIn, cur)}</b>${chip(st)}</div>
+      ${o.msg ? `<div class="oi-msg ${o.msg.kind}">${unread ? '<i class="ud"></i>' : ""}${esc(o.msg.text)}</div>` : ""}</button>`;
+  }).join("");
+  return `<div class="ttl">History</div><div class="scr">${welcomeCard()}${list ? `<div class="list">${list}</div>` : '<div class="empty">Wali dalab ma samayn.<br>Tag Isweydaarsiga si aad u bilowdo.</div>'}</div>`;
+}
+function kycView() {
+  const k = C.kyc, st = k ? k.status : "none";
+  const form = (st === "none" || st === "rejected") ? `
+    <div class="panel-card">
+      ${st === "rejected" ? '<p class="err" style="margin:0">Xaqiijintii waa la diiday. Fadlan dib u dir sawirro cad.</p>' : ""}
+      <div><label class="fl" for="kName">Magaca buuxa</label><input class="inp" id="kName" value="${esc(C.profile ? C.profile.name : "")}"></div>
+      <div><label class="fl" for="kType">Nooca aqoonsiga</label><select class="slct" id="kType"><option>Kaarka aqoonsiga</option><option>Baasaboor</option><option>Shatiga baabuurka</option></select></div>
+      <div><label class="fl" for="kNum">Lambarka aqoonsiga</label><input class="inp" id="kNum"></div>
+      <div><label class="fl" for="kId">Sawirka aqoonsiga</label><input class="inp" id="kId" type="file" accept="image/*"><img class="prev" id="kIdP" alt="Sawirka aqoonsiga" hidden></div>
+      <div><label class="fl" for="kSelf">Sawirkaaga adigoo aqoonsiga haysta</label><input class="inp" id="kSelf" type="file" accept="image/*" capture="user"><img class="prev" id="kSelfP" alt="Sawirkaaga" hidden></div>
+      <p class="err" id="kErr"></p>
+      <button class="go ready" id="kSend" style="margin-top:0">Dir xaqiijinta</button>
+    </div>` : `<div class="panel-card"><div class="rows"><div class="r"><span>Magaca</span><b>${esc(k.name)}</b></div><div class="r"><span>Nooca</span><b>${esc(k.type)}</b></div></div></div>`;
+  return `<div class="ttl">KYC</div><div class="scr"><div class="total"><div class="l">Xaaladda xaqiijinta</div><div class="a"><span class="chip ${KYC_ST[st][1]}" style="font-size:17px">${KYC_ST[st][0]}</span></div></div>${form}</div>`;
+}
+function bindKyc() {
+  if (!$("#kSend")) return;
+  const hook = (inp, prev, key) => {
+    if (C.kycImg[key]) { $(prev).src = C.kycImg[key]; $(prev).hidden = false; }
+    $(inp).onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { C.kycImg[key] = await readImg(f); $(prev).src = C.kycImg[key]; $(prev).hidden = false; $("#kErr").textContent = ""; }
+      catch (er) { toast("Sawirka lama akhrin karo"); }
+    };
+  };
+  hook("#kId", "#kIdP", "id"); hook("#kSelf", "#kSelfP", "self");
+  $("#kSend").onclick = sendKyc;
+}
+function accountView() {
+  const p = C.profile, L = C.link;
+  const mob = L.mobiles.map((m) => `<div class="li">${mIcon(m.method, 38)}<div class="lim"><b>${esc(m.method)}${m.name ? " · " + esc(m.name) : ""}</b><small>${esc(m.number)}</small></div>
+    <div class="lib"><button class="btn sm" data-usem="${m.id}">Isweydaarso</button><button class="btn sm ghost" data-copy="${esc(m.number)}">Koobi</button><button class="btn sm ghost" data-delm="${m.id}">Tir</button></div></div>`).join("") || '<p class="hint">Wali akoon mobile money ah lama xidhin.</p>';
+  const wal = L.wallets.map((w) => `<div class="li">${usdtIcon(w.network, 38)}<div class="lim"><b>${esc(w.network)}${w.label ? " · " + esc(w.label) : ""}</b><small>${esc(short(w.address))}</small></div>
+    <div class="lib"><button class="btn sm" data-usew="${w.id}">Isweydaarso</button><button class="btn sm ghost" data-copy="${esc(w.address)}">Koobi</button><button class="btn sm ghost" data-delw="${w.id}">Tir</button></div></div>`).join("") || '<p class="hint">Wali cinwaan crypto ah lama xidhin.</p>';
+  return `<div class="ttl">Account</div><div class="scr">
+    <div class="panel-card">
+      <div><label class="fl" for="aName">Magaca</label><input class="inp" id="aName" value="${esc(p.name)}"></div>
+      <div class="rows"><div class="r"><span>Lambarka galitaanka</span><b>${esc(p.phone)}</b></div></div>
+      <button class="go ready" id="aSave" style="margin:0;height:54px;font-size:18px">Kaydi magaca</button>
+    </div>
+    <h2 class="sec2">Akoonada Mobile Money</h2>
+    <p class="hint" style="margin:-4px 4px 10px">Marka aad xidhid akoon ama cinwaan, si toos ah ayaa loo keydiyaa.</p>
+    <div class="panel-card">${mob}<button class="go alt" id="addM" style="margin:0;height:52px">+ Ku xidh akoon</button></div>
+    <h2 class="sec2">Cinwaannada Crypto</h2>
+    <div class="panel-card">${wal}<button class="go alt" id="addW" style="margin:0;height:52px">+ Ku xidh cinwaan</button></div>
+    <button class="go alt" id="aPw">Beddel erayga sirta ah</button>
+    <button class="go alt" id="aOut" style="margin-top:10px">Ka bax</button></div>`;
+}
+function supportView() {
+  const S = C.S;
+  return `<div class="ttl">Support</div><div class="scr"><div style="text-align:center;margin:4px 0 16px">${logoHtml(C.S, 64)}</div>
+    <div class="panel-card">
+      <a class="go wa" style="text-decoration:none;display:grid;place-items:center;margin:0" href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="go alt" style="text-decoration:none;display:grid;place-items:center;margin:0" href="tel:${esc(S.phone.replace(/\s/g, ""))}">Naga soo wac ${esc(S.phone)}</a>
+      <p class="hint" style="text-align:center">Furan: ${esc(S.hours)}</p>
+    </div>
+    <div class="panel-card" style="gap:0">
+      <details><summary>Sidee ku dalbadaa?</summary><p>Geli qadarka, dooro qaabka bixinta, taabo Isdhaafsi, kadibna raac tilmaamaha bixinta.</p></details>
+      <details><summary>Goorma ayaan helaa lacagtayda?</summary><p>Marka maamulku xaqiijiyo bixintaada, dalabkaagu wuxuu noqonayaa Dhammaaday.</p></details>
+      <details><summary>Cinwaan USDT khaldan?</summary><p>USDT lagu diray cinwaan ama shabakad khaldan lama soo celin karo. Hubi laba jeer.</p></details>
+    </div></div>`;
+}
+function navView() {
+  const b = (t, icon, label) => `<button data-tab="${t}" class="${C.tab === t ? "on" : ""}" aria-label="${label}">${icon}<span>${label}</span></button>`;
+  return `<nav class="nav">${b("account", IC.account, "Account")}${b("history", IC.history, "History")}<button class="fab ${C.tab === "home" ? "on" : ""}" data-tab="home" aria-label="Isweydaarsi">${IC.swap}</button>${b("kyc", IC.kyc, "KYC")}${b("support", IC.support, "Support")}</nav>`;
+}
+function renderCust() {
+  const views = { home: homeView, history: historyView, kyc: kycView, account: accountView, support: supportView };
+  $("#app").innerHTML = views[C.tab]() + navView();
+  bindCust();
+  updateCalc();
+}
+function bindCust() {
+  document.querySelectorAll("[data-tab]").forEach((b) => b.onclick = async () => { C.tab = b.dataset.tab; await loadMyData(); renderCust(); window.scrollTo(0, 0); });
+  document.querySelectorAll("[data-order]").forEach((b) => b.onclick = () => openOrder(b.dataset.order));
+  if (C.tab === "home") {
+    $("#amount").oninput = (e) => { C.amount = e.target.value; updateCalc(); };
+    $("#swap").onclick = () => { C.dir = C.dir === "buy" ? "sell" : "buy"; renderCust(); };
+    const sm = $("#selMobile"), sn = $("#selNet");
+    if (sm) sm.onchange = (e) => { C.mobile = e.target.value; renderCust(); };
+    if (sn) sn.onchange = (e) => { C.net = e.target.value; renderCust(); };
+    $("#go").onclick = startOrder;
+    $("#bell").onclick = () => { C.tab = "history"; renderCust(); };
+  }
+  if (C.tab === "account") {
+    $("#aSave").onclick = saveName;
+    $("#aOut").onclick = logout;
+    $("#aPw").onclick = openChangePw;
+    $("#addM").onclick = openAddMobile;
+    $("#addW").onclick = openAddWallet;
+    document.querySelectorAll("[data-usem]").forEach((b) => b.onclick = () => openUse("mobile", b.dataset.usem));
+    document.querySelectorAll("[data-usew]").forEach((b) => b.onclick = () => openUse("crypto", b.dataset.usew));
+    document.querySelectorAll("[data-delm]").forEach((b) => b.onclick = async () => { C.link.mobiles = C.link.mobiles.filter((m) => m.id !== b.dataset.delm); if (!(await saveLink())) { renderCust(); return; } renderCust(); toast("La tirtiray"); });
+    document.querySelectorAll("[data-delw]").forEach((b) => b.onclick = async () => { C.link.wallets = C.link.wallets.filter((w) => w.id !== b.dataset.delw); if (!(await saveLink())) { renderCust(); return; } renderCust(); toast("La tirtiray"); });
+  }
+  if (C.tab === "kyc") bindKyc();
+}
+
+/* ---- welcome message ---- */
+function welcomeCard() {
+  const W = C.S.welcome;
+  return `<div class="wcard">${logoHtml(C.S, 44)}<div><h4>${esc(W.title)}</h4><p>${esc(W.text).replace(/\n/g, "<br>")}</p></div></div>`;
+}
+function openWelcome() {
+  const W = C.S.welcome;
+  sheet(`<div style="text-align:center">${logoHtml(C.S, 78)}</div>
+    <h3 style="text-align:center;margin-top:14px">${esc(W.title)}</h3>
+    <div class="welcome">${esc(W.text).replace(/\n/g, "<br>")}</div>
+    <button class="go ready" id="wGo" style="margin-top:20px">Bilow</button>
+    <a class="go wa" style="text-decoration:none;display:grid;place-items:center" href="https://wa.me/${esc(C.S.whatsapp)}" target="_blank" rel="noopener">WhatsApp Support</a>
+    <button class="go alt" id="wSup">Support</button>`);
+  $("#wGo").onclick = closeSheet;
+  $("#wSup").onclick = () => { closeSheet(); C.tab = "support"; renderCust(); window.scrollTo(0, 0); };
+}
+
+/* ---- registration / login ---- */
+let fails = 0, lockUntil = 0;
+function renderAuth() {
+  const login = C.authTab === "login";
+  let last = null; try { last = JSON.parse(localStorage.getItem("p:last") || "null"); } catch (e) {}
+  const quick = login && last && last.phone;
+  $("#app").innerHTML = `
+  <header class="hdr brandhdr">${logoHtml(C.S, 76)}<div class="hello"><div class="h1">${esc(C.S.theme.brand)}</div><div class="h2">Wehelkaaga isku badalka</div></div></header>
+  <div class="scr">
+    <div class="seg"><button data-at2="login" class="${login ? "on" : ""}">Galitaan</button><button data-at2="register" class="${login ? "" : "on"}">Diiwaangelin</button></div>
+    <div class="panel-card">
+      ${login ? "" : '<div><label class="fl" for="rName">Magaca buuxa</label><input class="inp" id="rName" autocomplete="name"></div>'}
+      ${quick ? `<div class="remember"><div class="avatar" aria-hidden="true">${IC.user}</div><div><b>${esc(last.name)}</b><small>${esc(maskPhone(last.phone))}</small></div></div>`
+        : '<div><label class="fl" for="rPhone">Lambarka taleefanka</label><input class="inp" id="rPhone" inputmode="tel" autocomplete="tel" placeholder="61 9137288"></div>'}
+      <div><label class="fl" for="rPw">Erayga sirta ah</label><input class="inp" id="rPw" type="password" autocomplete="${login ? "current-password" : "new-password"}"></div>
+      ${login ? "" : '<div><label class="fl" for="rPw2">Ku celi erayga sirta ah</label><input class="inp" id="rPw2" type="password" autocomplete="new-password"><p class="hint">Ugu yaraan 6 xaraf.</p></div>'}
+      <p class="err" id="rErr"></p>
+      <button class="go ready" id="rGo" style="margin:0">${login ? "Gal" : "Samee akoon"}</button>
+      ${quick ? `<p class="hint" style="text-align:center">Ma ahan ${esc(last.name.split(" ")[0])}? <a href="#" id="other" style="color:var(--green)">Isticmaal lambar kale</a></p>` : ""}
+      ${login ? `<p class="hint" style="text-align:center">Erayga sirta ah ma ilaawday? <a style="color:var(--green)" href="https://wa.me/${esc(C.S.whatsapp)}" target="_blank" rel="noopener">WhatsApp nagala soo xiriir</a></p>` : ""}
+    </div>
+  </div>`;
+  document.querySelectorAll("[data-at2]").forEach((b) => b.onclick = () => { C.authTab = b.dataset.at2; renderAuth(); });
+  const err = (m) => { $("#rErr").textContent = m; };
+  const go = async () => {
+    const phone = $("#rPhone") ? $("#rPhone").value.trim() : last.phone, pw = $("#rPw").value;
+    if (norm(phone).length < 7) return err("Lambarka taleefanka ma sax ahan.");
+    try {
+      let r;
+      if (login) r = await API.call("POST", "/api/login", { phone, password: pw });
+      else {
+        const name = $("#rName").value.trim();
+        if (name.length < 2) return err("Geli magacaaga.");
+        if (pw.length < 6) return err("Erayga sirta ah ugu yaraan 6 xaraf.");
+        if (pw !== $("#rPw2").value) return err("Labada eray sir ah isma laha.");
+        r = await API.call("POST", "/api/register", { name, phone, password: pw });
+      }
+      API.token = r.token; await Store.set("token", r.token, false);
+      startSession(r.profile, !login);
+    } catch (e) { err(e.message); }
+  };
+  $("#rGo").onclick = go;
+  if ($("#other")) $("#other").onclick = (e) => { e.preventDefault(); try { localStorage.removeItem("p:last"); } catch (er) {} renderAuth(); };
+  if (quick) $("#rPw").focus();
+  document.querySelectorAll(".panel-card input").forEach((i) => i.onkeydown = (e) => { if (e.key === "Enter") go(); });
+}
+async function startSession(rec, first) {
+  C.profile = { name: rec.name, phone: rec.phone };
+  await Store.set("profile", C.profile, false);
+  await Store.set("last", { name: rec.name, phone: rec.phone }, false);
+  await loadMyData(); C.tab = "home"; C.prefer = { mobile: "", wallet: "" }; C.orders.forEach((o) => o.msg && C.notified.add(o.id + o.msg.t)); renderCust();
+  if (first) openWelcome();
+  clearInterval(pollT); pollT = setInterval(pollCust, 8000);
+}
+async function logout() {
+  await Store.del("profile", false); await Store.del("token", false); API.token = ""; clearInterval(pollT);
+  C.profile = null; C.orders = []; C.kyc = null; C.link = { mobiles: [], wallets: [] }; C.authTab = "login"; C.amount = ""; C.prefer = { mobile: "", wallet: "" };
+  renderAuth();
+}
+async function saveName() {
+  const name = $("#aName").value.trim();
+  if (name.length < 2) return toast("Geli magacaaga");
+  const r = await Store.set(`cust:${norm(C.profile.phone)}`, { name });
+  if (!r) return toast(Store.lastError || "Lama kaydin karin");
+  C.profile.name = r.name; await Store.set("profile", C.profile, false); renderCust(); toast("La kaydiyay");
+}
+function openChangePw() {
+  sheet(`<h3>Beddel erayga sirta ah</h3>
+    <label class="fl" for="cpOld">Erayga hadda</label><input class="inp" id="cpOld" type="password" autocomplete="current-password">
+    <label class="fl" for="cpNew" style="margin-top:14px">Erayga cusub</label><input class="inp" id="cpNew" type="password" autocomplete="new-password">
+    <p class="err" id="cpE"></p>
+    <button class="go ready" id="cpS" style="margin-top:8px">Kaydi</button><button class="go alt" id="cpC">Ka noqo</button>`);
+  $("#cpC").onclick = closeSheet;
+  $("#cpS").onclick = async () => {
+    try { await API.call("POST", "/api/password", { old: $("#cpOld").value, password: $("#cpNew").value }); closeSheet(); toast("Erayga sirta ah waa la beddelay"); }
+    catch (e) { $("#cpE").textContent = e.message; }
+  };
+}
+
+/* ---- linked accounts ---- */
+function openAddMobile() {
+  sheet(`<h3>Ku xidh akoon mobile money</h3>
+    <label class="fl" for="lmM">Qaabka</label><select class="slct" id="lmM">${METHODS.map((m) => `<option>${m}</option>`).join("")}</select>
+    <label class="fl" for="lmN" style="margin-top:14px">Lambarka akoonka</label><input class="inp" id="lmN" inputmode="tel" placeholder="61 9137288">
+    <label class="fl" for="lmH" style="margin-top:14px">Magaca akoonka (ikhtiyaari)</label><input class="inp" id="lmH">
+    <p class="err" id="lmE"></p>
+    <button class="go ready" id="lmS" style="margin-top:8px">Kaydi</button><button class="go alt" id="lmC">Ka noqo</button>`);
+  $("#lmC").onclick = closeSheet;
+  $("#lmS").onclick = async () => {
+    const method = $("#lmM").value, number = $("#lmN").value.trim(), name = $("#lmH").value.trim();
+    if (norm(number).length < 7) return ($("#lmE").textContent = "Lambarka ma sax ahan.");
+    if (C.link.mobiles.some((m) => m.method === method && norm(m.number) === norm(number))) return ($("#lmE").textContent = "Akoonkan horay ayaa loo xidhay.");
+    C.link.mobiles.push({ id: uid(), method, number, name }); if (!(await saveLink())) { renderCust(); return; }
+    closeSheet(); renderCust(); toast("La keydiyay: akoonka waa la xidhay");
+  };
+}
+function openAddWallet() {
+  sheet(`<h3>Ku xidh cinwaan crypto</h3>
+    <label class="fl" for="lwN">Shabakadda</label><select class="slct" id="lwN">${NETS.map((n) => `<option>${n}</option>`).join("")}</select>
+    <label class="fl" for="lwA" style="margin-top:14px">Cinwaanka USDT</label><input class="inp" id="lwA" autocomplete="off" placeholder="T... ama 0x...">
+    <label class="fl" for="lwL" style="margin-top:14px">Magac (ikhtiyaari)</label><input class="inp" id="lwL" placeholder="Tusaale: Binance">
+    <p class="hint">Hubi cinwaanka iyo shabakadda. USDT lagu diro cinwaan ama shabakad khaldan lama soo celin karo.</p>
+    <p class="err" id="lwE"></p>
+    <button class="go ready" id="lwS" style="margin-top:8px">Kaydi</button><button class="go alt" id="lwC">Ka noqo</button>`);
+  $("#lwC").onclick = closeSheet;
+  $("#lwS").onclick = async () => {
+    const network = $("#lwN").value, address = $("#lwA").value.trim(), label = $("#lwL").value.trim();
+    if (!addrOk(network, address)) return ($("#lwE").textContent = `Cinwaanka ${network} ma sax ahan.`);
+    if (C.link.wallets.some((w) => w.address === address && w.network === network)) return ($("#lwE").textContent = "Cinwaankan horay ayaa loo xidhay.");
+    C.link.wallets.push({ id: uid(), network, address, label }); if (!(await saveLink())) { renderCust(); return; }
+    closeSheet(); renderCust(); toast("La keydiyay: cinwaanka waa la xidhay");
+  };
+}
+async function sendKyc() {
+  const name = $("#kName").value.trim(), num_ = $("#kNum").value.trim(), er = $("#kErr");
+  if (name.length < 2 || num_.length < 4) return (er.textContent = "Buuxi dhammaan meelaha.");
+  if (!C.kycImg.id || !C.kycImg.self) return (er.textContent = "Soo geli labada sawir: aqoonsiga iyo sawirkaaga.");
+  const p = norm(C.profile.phone);
+  const ok = await Store.set(`kycimg:${p}`, { phone: C.profile.phone, id: C.kycImg.id, self: C.kycImg.self, t: Date.now() });
+  if (!ok) return (er.textContent = Store.lastError || "Sawirada lama kaydin karin. Isku day mar kale.");
+  const k = { phone: C.profile.phone, name, type: $("#kType").value, number: num_, status: "submitted", t: Date.now() };
+  await Store.set(`kyc:${p}`, k); C.kyc = k; C.kycImg = { id: "", self: "" }; renderCust(); toast("La dhiibay");
+}
+
+/* ---- use a linked account in the exchange ---- */
+function openUse(kind, id) {
+  const it = (kind === "mobile" ? C.link.mobiles : C.link.wallets).find((x) => x.id === id); if (!it) return;
+  const title = kind === "mobile" ? `${it.method} · ${it.number}` : `${it.network} · ${short(it.address)}`;
+  sheet(`<h3>Isweydaarso</h3><p class="hint" style="margin:-6px 0 14px">${esc(title)}</p>
+    <button class="go ready" id="useBuy" style="margin-top:0">Doolar → USDT</button>
+    <button class="go alt" id="useSell">USDT → Doolar</button>
+    <button class="go alt" id="useC" style="margin-top:10px">Ka noqo</button>`);
+  $("#useC").onclick = closeSheet;
+  const go = (dir) => {
+    C.dir = dir;
+    if (kind === "mobile") { C.mobile = it.method; C.prefer.mobile = it.id; } else { C.net = it.network; C.prefer.wallet = it.id; }
+    C.tab = "home"; closeSheet(); renderCust(); window.scrollTo(0, 0);
+  };
+  $("#useBuy").onclick = () => go("buy");
+  $("#useSell").onclick = () => go("sell");
+}
+
+/* ---- start an order ---- */
+function pickLinked() {
+  const mobs = C.link.mobiles.filter((m) => m.method === C.mobile), wals = C.link.wallets.filter((w) => w.network === C.net);
+  return { mob: mobs.find((m) => m.id === C.prefer.mobile) || mobs[0], wal: wals.find((w) => w.id === C.prefer.wallet) || wals[0] };
+}
+async function startOrder() {
+  const a = num(C.amount); if (a <= 0 || !C.profile) return;
+  await loadMyData();
+  const buy = C.dir === "buy", r = calc(a, C.dir, C.S), lim = limitState(r);
+  if (!lim.ok) { $("#limitMsg").textContent = lim.msg; $("#limits").classList.add("bad"); return; }
+  const { mob, wal } = pickLinked();
+  if (!mob || !wal) {
+    sheet(`<h3>Marka hore ku xidh akoonada</h3>
+      <p class="hint" style="margin:-6px 0 14px">Si aad isweydaarsiga u sameyso, Account-ka ku xidh akoonadan:</p>
+      <div class="rows">
+        <div class="r"><span>Mobile money (${esc(C.mobile)})</span><b>${mob ? "La xidhay" : "Lama xidhin"}</b></div>
+        <div class="r"><span>Wallet (${esc(C.net)})</span><b>${wal ? "La xidhay" : "Lama xidhin"}</b></div></div>
+      <button class="go ready" id="toAcc" style="margin-top:18px">Tag Account</button>
+      <button class="go alt" id="noAcc">Ka noqo</button>`);
+    $("#toAcc").onclick = () => { closeSheet(); C.tab = "account"; renderCust(); window.scrollTo(0, 0); };
+    $("#noAcc").onclick = closeSheet;
+    return;
+  }
+  const S = C.S, id = "TX-" + Date.now().toString(36).toUpperCase().slice(-5) + Math.floor(Math.random() * 90 + 10);
+  const o = {
+    id, key: `order:${norm(C.profile.phone)}:${id}`, createdAt: Date.now(), expiresAt: Date.now() + 5 * 60 * 1000,
+    name: C.profile.name, phone: C.profile.phone, dir: C.dir, mobile: C.mobile, network: C.net,
+    amountIn: a, feePct: S.feePct, fee: r.fee, net: r.net, rate: buy ? S.buyRate : S.sellRate,
+    amountOut: r.out, usdValue: r.usd,
+    source: buy ? mob.number : wal.address, destination: buy ? wal.address : mob.number,
+    payTo: buy ? (S.receive[C.mobile] || "") : (S.receive[C.net] || ""), ussd: buy ? ussdFor(S, C.mobile, a) : "",
+    status: "pending", note: "", history: [{ t: Date.now(), s: "pending" }]
+  };
+  const saved = await Store.set(o.key, o);
+  if (!saved) { toast(Store.lastError || "Dalabka lama gudbin karin"); return; }
+  Object.assign(o, saved);
+  C.orders.unshift(o); C.amount = ""; renderCust(); openOrder(o.key);
+}
+async function patchOrder(o, fn) {
+  const f = await Store.get(o.key); if (!f) return null;
+  let g = f;
+  if (fn(f) !== false) g = (await Store.set(f.key, f)) || (await Store.get(o.key)) || f;
+  Object.assign(o, g); return g;
+}
+
+/* ---- order detail (customer) ---- */
+function openOrder(key) {
+  const o = C.orders.find((x) => x.key === key); if (!o) return;
+  const st = eff(o), buy = o.dir === "buy", cur = buy ? "USD" : "USDT", live = st === "pending";
+  const mobiles = C.link.mobiles.filter((m) => m.method === o.mobile), wallets = C.link.wallets.filter((w) => w.network === o.network);
+  const mobCur = buy ? o.source : o.destination, walCur = buy ? o.destination : o.source;
+  const selHtml = (id, items, curVal, kind) => {
+    const val = (x) => kind === "m" ? x.number : x.address;
+    const has = items.some((x) => val(x) === curVal);
+    const opts = items.map((x) => `<option value="${esc(val(x))}" ${val(x) === curVal ? "selected" : ""}>${esc(kind === "m" ? `${x.method} · ${x.number}${x.name ? " · " + x.name : ""}` : `${x.network} · ${x.label ? x.label + " · " : ""}${short(x.address)}`)}</option>`).join("");
+    return `<select class="slct" id="${id}">${has ? "" : `<option value="${esc(curVal)}" selected>${esc(kind === "m" ? curVal : short(curVal))}</option>`}${opts}</select>`;
+  };
+  const fromBlock = buy
+    ? `<label class="fl" for="oMob">Lambarka lacagta laga diraayo (${esc(o.mobile)})</label>${live ? selHtml("oMob", mobiles, mobCur, "m") : `<div class="rows"><div class="r"><span>Laga diray</span><b>${esc(o.source || "—")}</b></div></div>`}`
+    : `<label class="fl" for="oWal">Wallet-ka USDT laga diraayo (${esc(o.network)})</label>${live ? selHtml("oWal", wallets, walCur, "w") : `<div class="rows"><div class="r"><span>Laga diray</span><b>${esc(o.source || "—")}</b></div></div>`}`;
+  const toBlock = buy
+    ? `<label class="fl" for="oWal" style="margin-top:14px">Wallet-kaaga aad USDT ku heleyso (${esc(o.network)})</label>${live ? selHtml("oWal", wallets, walCur, "w") : `<div class="rows"><div class="r"><span>Loo diray</span><b>${esc(o.destination)}</b></div></div>`}`
+    : `<label class="fl" for="oMob" style="margin-top:14px">Akoonka aad doolarka ku heleyso (${esc(o.mobile)})</label>${live ? selHtml("oMob", mobiles, mobCur, "m") : `<div class="rows"><div class="r"><span>Loo diray</span><b>${esc(o.destination)}</b></div></div>`}`;
+  const copyLine = (txt) => `<div class="copyrow"><code>${esc(txt)}</code><button class="btn sm ghost" data-copy="${esc(txt)}">Koobi</button></div>`;
+  const instr = !live ? "" : buy
+    ? `<div class="instr"><b>Dir ${fmt(o.amountIn, "USD")} adigoo isticmaalaya ${esc(o.mobile)}</b>
+        ${o.payTo ? `<span class="hint">Lambarka loo dirayo</span>${copyLine(o.payTo)}` : '<span class="hint">Maamulku wali ma gelin lambarka. WhatsApp nagala soo xiriir.</span>'}
+        ${o.ussd ? `<span class="hint" style="display:block;margin-top:12px">Koodhka bixinta</span><div class="copyrow"><code class="ussd">${esc(o.ussd)}</code><button class="btn sm ghost" data-copy="${esc(o.ussd)}">Koobi</button><a class="btn sm" style="text-decoration:none" href="tel:${encodeURIComponent(o.ussd)}">Garaac</a></div>` : ""}</div>`
+    : `<div class="instr"><b>Dir ${o.amountIn.toFixed(2)} USDT shabakadda ${esc(o.network)}</b>
+        ${o.payTo ? `<span class="hint">Cinwaanka loo dirayo</span>${copyLine(o.payTo)}<p class="hint">Shabakad kale ha isticmaalin. USDT lagu diro shabakad khaldan lama soo celin karo.</p>` : '<span class="hint">Maamulku wali ma gelin cinwaanka. WhatsApp nagala soo xiriir.</span>'}</div>`;
+  const banner = o.msg ? `<div class="msgb ${o.msg.kind}">${esc(o.msg.text)}</div>`
+    : st === "expired" ? '<div class="msgb bad">Waqtigii 5-ta daqiiqo wuu dhamaaday, dalabkan waa la joojiyay. Samee dalab cusub.</div>' : "";
+  const wa = `https://wa.me/${C.S.whatsapp}?text=${encodeURIComponent(`Salaam Tamal Exchange. Dalabkayga ${o.id}: ${buy ? fmt(o.amountIn, "USD") + " ilaa USDT" : o.amountIn.toFixed(2) + " USDT ilaa doolar"}. Waan bixiyay, fadlan hubi.`)}`;
+  sheet(`<h3>Dalab ${esc(o.id)} ${chip(st)}</h3>
+    ${banner}
+    ${live ? '<div class="cd" id="cdBox"><small>Waqtiga hadhay si aad u bixiso</small><b id="cd">05:00</b></div>' : ""}
+    ${fromBlock}${toBlock}
+    ${instr}
+    <div class="rows" style="margin-top:14px">
+      <div class="r"><span>Waxaad bixinaysaa</span><b>${fmt(o.amountIn, cur)}${buy ? " · " + esc(o.mobile) : " · " + esc(o.network)}</b></div>
+      <div class="r"><span>Khidmad (${Number(o.feePct).toFixed(2)}%)</span><b>${fmt(o.fee, cur)}</b></div>
+      <div class="r"><span>Waxaad heleysaa</span><b>${buy ? o.amountOut.toFixed(2) + " USDT" : "$ " + o.amountOut.toFixed(2)}</b></div>
+    </div>
+    ${live ? '<button class="go ready" id="paid" style="margin-top:16px">Waan bixiyay</button>' : ""}
+    ${live || st === "paid" ? `<a class="go wa" style="text-decoration:none;display:grid;place-items:center" href="${wa}" target="_blank" rel="noopener">Dir caddaynta WhatsApp</a>` : ""}
+    ${live ? '<button class="go alt" id="cancelOrder">Jooji dalabka</button>' : ""}
+    <button class="go alt" id="closeO">Xidh</button>`);
+  C.openKey = key; C.openSig = st + (o.msg ? o.msg.t : 0);
+  $("#closeO").onclick = closeSheet;
+  if (o.msg && !o.msg.read) patchOrder(o, (f) => { if (!f.msg) return false; f.msg.read = true; }).then(() => { if (C.tab === "history") renderCust(); });
+  if (live) {
+    if ($("#oMob")) $("#oMob").onchange = (e) => patchOrder(o, (f) => { if (buy) f.source = e.target.value; else f.destination = e.target.value; });
+    if ($("#oWal")) $("#oWal").onchange = (e) => patchOrder(o, (f) => { if (buy) f.destination = e.target.value; else f.source = e.target.value; });
+    const setS = async (status) => {
+      const f = await patchOrder(o, (x) => { if (eff(x) !== "pending") return false; x.status = status; if (status === "paid") x.paidAt = Date.now(); (x.history = x.history || []).push({ t: Date.now(), s: status }); });
+      closeSheet(); await loadMyData(); renderCust();
+      toast(f && f.status === status ? (status === "paid" ? "Mahadsanid, waan hubinaynaa bixintaada" : "Dalabka waa la joojiyay") : "Dalabkan hore ayuu u dhammaaday");
+    };
+    $("#paid").onclick = () => setS("paid");
+    $("#cancelOrder").onclick = () => setS("cancelled");
+    const tick = async () => {
+      const left = Math.max(0, o.expiresAt - Date.now()), m = Math.floor(left / 60000), sec = Math.floor((left % 60000) / 1000), el = $("#cd");
+      if (!el) return;
+      el.textContent = `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+      $("#cdBox").classList.toggle("low", left < 60000);
+      if (left <= 0) { clearInterval(sheetTimer); await loadMyData(); renderCust(); openOrder(key); }
+    };
+    tick(); sheetTimer = setInterval(tick, 1000);
+  }
+}
+
+/* =========================================================
+   ADMIN PANEL
+   ========================================================= */
+const A = { authed: false, tab: "dash", orders: [], custs: [], kycs: {}, filter: "all", kf: "all", q: "", known: null, S: DEFAULTS };
+
+async function adminStart() {
+  $("#app").innerHTML = "";
+  if (!A.authed) return adminLogin();
+  await adminLoad(); renderAdmin();
+  clearInterval(pollT); pollT = setInterval(adminPoll, 6000);
+}
+function adminLogout() {
+  A.authed = false; A.known = null; clearInterval(pollT); API.token = ""; sessionStorage.removeItem("atk"); adminLogin();
+}
+function adminLogin() {
+  $("#app").innerHTML = `<div class="login"><h1>Maamulka</h1><p class="hint">Tamal Exchange</p>
+    <div><label class="fl" for="pw">Erayga sirta ah</label><input class="inp" id="pw" type="password" autocomplete="current-password"></div>
+    <p class="err" id="pwErr"></p>
+    <button class="go ready" id="pwGo" style="margin:0">Gal</button></div>`;
+  const go = async () => {
+    try {
+      const r = await API.call("POST", "/api/admin/login", { password: $("#pw").value });
+      API.token = r.token; sessionStorage.setItem("atk", r.token); A.authed = true; adminStart();
+    } catch (e) { $("#pwErr").textContent = e.message; }
+  };
+  $("#pwGo").onclick = go; $("#pw").onkeydown = (e) => { if (e.key === "Enter") go(); };
+  $("#pw").focus();
+}
+async function adminLoad() {
+  A.S = await loadSettings(); applyTheme(A.S);
+  A.orders = (await loadMany("order:")).sort((a, b) => b.createdAt - a.createdAt);
+  A.orders.forEach((o) => { const e = eff(o); if (e !== o.status) o.status = e; });
+  A.custs = (await loadMany("cust:")).sort((a, b) => b.createdAt - a.createdAt);
+  const ks = await loadMany("kyc:"); A.kycs = {}; ks.forEach((k) => A.kycs[norm(k.phone)] = k);
+  const ls = await loadMany("link:"); A.links = {}; ls.forEach((l) => A.links[norm(l.phone)] = l);
+  if (A.known === null) A.known = new Set(A.orders.map((o) => o.id));
+  document.title = (openCount() ? `(${openCount()}) ` : "") + "Tamal Admin";
+}
+const openCount = () => A.orders.filter((o) => o.status === "pending" || o.status === "paid").length;
+function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.setValueAtTime(.15, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .5); o.start(); o.stop(c.currentTime + .5); } catch (e) {} }
+async function adminPoll() {
+  const prev = new Map(A.orders.map((o) => [o.id, o.status]));
+  await adminLoad();
+  A.orders.forEach((o) => { if (o.status === "paid" && prev.has(o.id) && prev.get(o.id) !== "paid") { toast(`Bixintii ${o.id} waa la sheegay: ${o.name}`); beep(); } });
+  const fresh = A.orders.filter((o) => !A.known.has(o.id));
+  if (fresh.length) { fresh.forEach((o) => A.known.add(o.id)); toast(`Dalab cusub: ${fresh[0].id} · ${fresh[0].name}`); beep(); }
+  if ($("#sheet").classList.contains("on")) return;
+  if (A.tab === "settings") return;
+  if (document.activeElement && document.activeElement.matches("#app input, #app textarea, #app select") && document.activeElement.id !== "q") return;
+  if (A.tab === "orders" && document.activeElement && document.activeElement.id === "q") { $("#ordersBody").innerHTML = ordersRows(); bindRows(); return; }
+  renderAdmin();
+}
+function ratePanel() {
+  const S = A.S;
+  return `<div class="panel-card" style="margin-bottom:22px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h2 class="sec" style="margin:0">Qiimaha maanta</h2><small class="hint" style="margin:0">${S.ratesAt ? "La cusboonaysiiyay " + fmtDate(S.ratesAt) : "Wali lama beddelin"}</small></div>
+    <div class="grid3">
+      <div><label class="fl" for="qBuy">Iibsashada: $ ee 1 USDT</label><input class="inp" id="qBuy" type="number" step="any" value="${S.buyRate}"></div>
+      <div><label class="fl" for="qSell">Iibinta: $ ee 1 USDT</label><input class="inp" id="qSell" type="number" step="any" value="${S.sellRate}"></div>
+      <div><label class="fl" for="qFee">Khidmad (%)</label><input class="inp" id="qFee" type="number" step="any" value="${S.feePct}"></div>
+      <button class="btn" id="qrSave" style="padding:15px 20px">Cusboonaysii qiimaha</button>
+    </div></div>`;
+}
+function stats() {
+  const day = new Date(); day.setHours(0, 0, 0, 0);
+  const done = A.orders.filter((o) => o.status === "completed");
+  return { open: openCount(), today: A.orders.filter((o) => o.createdAt >= day.getTime()).length, done: done.length, vol: done.reduce((s, o) => s + o.usdValue, 0) };
+}
+function dirName(o) { return o.dir === "buy" ? "Doolar → USDT" : "USDT → Doolar"; }
+function outText(o) { return o.dir === "buy" ? o.amountOut.toFixed(2) + " USDT" : "$ " + o.amountOut.toFixed(2); }
+function ordersRows(limit) {
+  const q = A.q.toLowerCase();
+  let list = A.orders.filter((o) => (A.filter === "all" || o.status === A.filter) && (!q || [o.id, o.name, o.phone, o.destination].join(" ").toLowerCase().includes(q)));
+  if (limit) list = list.slice(0, limit);
+  if (!list.length) return `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:40px">Dalab lama helin.</td></tr>`;
+  return list.map((o) => `<tr data-oid="${esc(o.key)}">
+    <td><b>${esc(o.id)}</b></td><td>${fmtDate(o.createdAt)}</td>
+    <td>${esc(o.name)} ${cp(o.name)}<small>${esc(o.phone)} ${cp(o.phone)}</small></td>
+    <td>${dirName(o)}<small>${esc(o.mobile)} · ${esc(o.network)}</small></td>
+    <td>${fmt(o.amountIn, o.dir === "buy" ? "USD" : "USDT")}</td><td>${outText(o)}</td>
+    <td class="wrapc">${esc(o.source || "—")}<br>${cp(o.source)}</td><td class="wrapc">${esc(o.destination)}<br>${cp(o.destination)}</td><td>${chip(o.status)}</td></tr>`).join("");
+}
+const ordersHead = '<thead><tr><th>ID</th><th>Taariikh</th><th>Macmiil</th><th>Jihada</th><th>Bixiyay</th><th>Helayaa</th><th>Laga diray</th><th>Loo dirayo</th><th>Xaalad</th></tr></thead>';
+function kycBody() {
+  const kf = (k, l) => `<button class="pill ${A.kf === k ? "on" : ""}" data-kf="${k}">${l}</button>`;
+  const list = Object.values(A.kycs).filter((k) => A.kf === "all" || k.status === A.kf).sort((a, b) => b.t - a.t);
+  const rows = list.map((k) => `<tr data-cust="${esc(norm(k.phone))}"><td><b>${esc(k.name)}</b> ${cp(k.name)}</td><td>${esc(k.phone)} ${cp(k.phone)}</td><td>${esc(k.type)}</td><td>${esc(k.number)} ${cp(k.number)}</td><td>${fmtDate(k.t)}</td><td><span class="chip ${KYC_ST[k.status][1]}">${KYC_ST[k.status][0]}</span></td><td><button class="btn sm">Fur sawirada</button></td></tr>`).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px">Wali xaqiijin lama dhiibin.</td></tr>';
+  return `<div class="bar">${kf("all", "Dhammaan")}${kf("submitted", "La dhiibay")}${kf("verified", "La xaqiijiyay")}${kf("rejected", "La diiday")}</div>
+    <div class="tw"><table><thead><tr><th>Magac</th><th>Lambar</th><th>Nooca</th><th>Lambarka aqoonsiga</th><th>La dhiibay</th><th>Xaalad</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function renderAdmin() {
+  const s = stats();
+  const kycPending = Object.values(A.kycs).filter((k) => k.status === "submitted").length;
+  const tab = (t, l, c) => `<button data-at="${t}" class="${A.tab === t ? "on" : ""}">${l}${c ? `<span class="cnt">${c}</span>` : ""}</button>`;
+  let body = "";
+  if (A.tab === "dash") {
+    body = `${ratePanel()}<div class="stats">
+      <div class="stat"><small>Dalabaad furan</small><b>${s.open}</b></div>
+      <div class="stat"><small>Dalabaadka maanta</small><b>${s.today}</b></div>
+      <div class="stat"><small>Dhammaaday</small><b>${s.done}</b></div>
+      <div class="stat"><small>Wadarta (USD)</small><b>$ ${s.vol.toFixed(2)}</b></div></div>
+      <h2 class="sec">Dalabaadkii ugu dambeeyay</h2><div class="tw"><table>${ordersHead}<tbody>${ordersRows(8)}</tbody></table></div>`;
+  } else if (A.tab === "orders") {
+    const f = (k, l) => `<button class="pill ${A.filter === k ? "on" : ""}" data-f="${k}">${l}</button>`;
+    body = `<div class="bar">${f("all", "Dhammaan")}${f("pending", "Sugaya")}${f("paid", "Hubinaya")}${f("completed", "Dhammaaday")}${f("rejected", "La diiday")}${f("cancelled", "La joojiyay")}${f("expired", "Waqti dhamaaday")}
+      <input class="inp" id="q" placeholder="Raadi ID, magac, lambar" value="${esc(A.q)}"><button class="btn ghost" id="csv">Soo deji CSV</button></div>
+      <div class="tw"><table>${ordersHead}<tbody id="ordersBody">${ordersRows()}</tbody></table></div>`;
+  } else if (A.tab === "kyc") {
+    body = kycBody();
+  } else if (A.tab === "custs") {
+    const rows = A.custs.map((c) => {
+      const p = norm(c.phone), mine = A.orders.filter((o) => norm(o.phone) === p), vol = mine.filter((o) => o.status === "completed").reduce((x, o) => x + o.usdValue, 0);
+      const k = A.kycs[p], st = k ? k.status : "none";
+      return `<tr data-cust="${esc(p)}"><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${fmtDate(c.createdAt)}</td><td>${mine.length}</td><td>$ ${vol.toFixed(2)}</td><td><span class="chip ${KYC_ST[st][1]}">${KYC_ST[st][0]}</span></td></tr>`;
+    }).join("") || `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Macmiil wali ma jiro.</td></tr>`;
+    body = `<div class="tw"><table><thead><tr><th>Magac</th><th>Lambar</th><th>Isdiiwaangeliyay</th><th>Dalabaad</th><th>Wadarta</th><th>KYC</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else {
+    const S = A.S, R = S.receive;
+    body = `<div class="note">Xogta waxaa lagu kaydiyaa server-ka (faylka data/data.json). Si joogto ah u kaydso nuqul (backup).</div>
+    <div class="grid2">
+      <div class="panel-card"><h2 class="sec">Qiimaha iyo khidmadda</h2>
+        <div><label class="fl" for="sBuy">Qiimaha iibsashada: $ ee 1 USDT (macmiilku doolar bixiyo)</label><input class="inp" id="sBuy" type="number" step="any" value="${S.buyRate}"></div>
+        <div><label class="fl" for="sSell">Qiimaha iibinta: $ ee 1 USDT (macmiilku USDT bixiyo)</label><input class="inp" id="sSell" type="number" step="any" value="${S.sellRate}"></div>
+        <div><label class="fl" for="sFee">Khidmadda adeegga (%)</label><input class="inp" id="sFee" type="number" step="any" value="${S.feePct}"></div>
+        <div><label class="fl" for="sMin">Qiimaha ugu yar ee isweydaarsiga ($)</label><input class="inp" id="sMin" type="number" step="any" value="${S.minUsd}"></div>
+        <div><label class="fl" for="sMax">Xadka ugu badan ee maalinlaha ah, macmiil kasta ($)</label><input class="inp" id="sMax" type="number" step="any" value="${S.dailyMaxUsd}"></div></div>
+      <div class="panel-card"><h2 class="sec">Xiriirka</h2>
+        <div><label class="fl" for="sWa">WhatsApp (lambar la'aanta +)</label><input class="inp" id="sWa" value="${esc(S.whatsapp)}"></div>
+        <div><label class="fl" for="sPh">Taleefan</label><input class="inp" id="sPh" value="${esc(S.phone)}"></div>
+        <div><label class="fl" for="sHr">Saacadaha shaqada</label><input class="inp" id="sHr" value="${esc(S.hours)}"></div></div>
+      <div class="panel-card"><h2 class="sec">Lambarada aad ku heli lacagta</h2>
+        ${METHODS.map((m, i) => `<div><label class="fl" for="r${i}">${m}</label><input class="inp" id="r${i}" value="${esc(R[m])}"></div>`).join("")}</div>
+      <div class="panel-card"><h2 class="sec">Muuqaalka website-ka</h2>
+        <div><label class="fl" for="tBrand">Magaca</label><input class="inp" id="tBrand" value="${esc(S.theme.brand)}"></div>
+        <div><span class="fl" style="display:block">Logo-ga</span>
+          <div style="display:flex;align-items:center;gap:14px"><span id="logoPrev">${logoHtml(S, 64)}</span>
+            <div><input type="file" id="tLogo" accept="image/*"><br><button class="btn sm ghost" id="tLogoReset" type="button" style="margin-top:8px">Soo celi logo-ga caadiga ah</button></div></div></div>
+        <div class="colors">
+          <div><label class="fl" for="tBlue">Badhamada</label><input type="color" id="tBlue" value="${esc(S.theme.blue)}"></div>
+          <div><label class="fl" for="tGreen">Midab gaar ah</label><input type="color" id="tGreen" value="${esc(S.theme.green)}"></div>
+          <div><label class="fl" for="tHdr">Madaxa (header)</label><input type="color" id="tHdr" value="${esc(S.theme.hdr)}"></div></div></div>
+      <div class="panel-card"><h2 class="sec">Fariinta soo dhawoynta</h2>
+        <p class="hint" style="margin:0">Macmiilka ayaa arka marka uu isdiiwaangeliyo, iyo History-giisa.</p>
+        <div><label class="fl" for="wTitle">Cinwaanka</label><input class="inp" id="wTitle" value="${esc(S.welcome.title)}"></div>
+        <div><label class="fl" for="wText">Fariinta</label><textarea class="txt" id="wText" style="min-height:190px">${esc(S.welcome.text)}</textarea></div></div>
+      <div class="panel-card"><h2 class="sec">Koodhka bixinta (USSD)</h2>
+        <p class="hint" style="margin:0">Isticmaal {number} iyo {amount}. Tusaale: *712*{number}*{amount}#. Ka tag madhan haddii aadan haysan.</p>
+        ${METHODS.map((m, i) => `<div><label class="fl" for="u${i}">${m}</label><input class="inp" id="u${i}" value="${esc(S.ussd[m] || "")}"></div>`).join("")}</div>
+      <div class="panel-card"><h2 class="sec">Cinwaannada USDT</h2>
+        ${NETS.map((n, i) => `<div><label class="fl" for="n${i}">${n}</label><input class="inp" id="n${i}" value="${esc(R[n])}"></div>`).join("")}
+        <h2 class="sec" style="margin-top:10px">Erayga sirta ah</h2>
+        <div><label class="fl" for="sPass">Erayga cusub (ka tag madhan haddii aadan beddelayn)</label><input class="inp" id="sPass" type="password" autocomplete="new-password"></div></div>
+    </div><button class="go ready" id="sSave" style="max-width:320px">Kaydi isbeddellada</button>`;
+  }
+  $("#app").innerHTML = `<div class="atop"><h1 style="display:flex;align-items:center;gap:10px">${logoHtml(A.S, 34)}${esc(A.S.theme.brand)}<small>Maamulka</small></h1>
+    <div class="btnrow" style="margin:0"><button class="btn ghost" id="refresh">Cusboonaysii</button><a class="btn ghost" href="./" style="text-decoration:none">Arag website-ka</a><button class="btn ghost" id="logout">Ka bax</button></div></div>
+    <div class="tabs">${tab("dash", "Guudmar")}${tab("orders", "Dalabaadka", s.open)}${tab("custs", "Macaamiisha")}${tab("kyc", "Xaqiijinta", kycPending)}${tab("settings", "Settings")}</div>${body}`;
+  bindAdmin();
+}
+function bindRows() {
+  document.querySelectorAll("[data-oid]").forEach((r) => r.onclick = (e) => { if (!e.target.closest("[data-copy]")) openAdminOrder(r.dataset.oid); });
+}
+function bindAdmin() {
+  document.querySelectorAll("[data-at]").forEach((b) => b.onclick = () => { A.tab = b.dataset.at; renderAdmin(); });
+  $("#refresh").onclick = async () => { await adminLoad(); renderAdmin(); toast("La cusboonaysiiyay"); };
+  $("#logout").onclick = adminLogout;
+  bindRows();
+  document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { A.filter = b.dataset.f; renderAdmin(); });
+  document.querySelectorAll("[data-cust]").forEach((r) => r.onclick = (e) => { if (!e.target.closest("[data-copy]")) openKyc(r.dataset.cust); });
+  document.querySelectorAll("[data-kf]").forEach((b) => b.onclick = () => { A.kf = b.dataset.kf; renderAdmin(); });
+  if ($("#q")) $("#q").oninput = (e) => { A.q = e.target.value; $("#ordersBody").innerHTML = ordersRows(); bindRows(); };
+  if ($("#csv")) $("#csv").onclick = exportCsv;
+  if ($("#sSave")) $("#sSave").onclick = saveSettings;
+  if ($("#qrSave")) $("#qrSave").onclick = saveRates;
+  if ($("#tLogo")) {
+    $("#tLogo").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try { logoPending = await readImg(f, 256, 0.92, "image/png"); $("#logoPrev").innerHTML = `<img class="logoimg" src="${logoPending}" style="width:64px;height:64px" alt="">`; }
+      catch (er) { toast("Sawirka lama akhrin karo"); }
+    };
+    $("#tLogoReset").onclick = () => { logoPending = ""; $("#logoPrev").innerHTML = logoHtml({ theme: { logo: "" } }, 64); };
+  }
+}
+function exportCsv() {
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [["ID", "Taariikh", "Magac", "Lambar", "Jihada", "Qaab", "Shabakad", "Bixiyay", "Khidmad", "Qiimo", "Helayaa", "Meesha", "Xaalad", "Qoraal"]];
+  A.orders.forEach((o) => rows.push([o.id, new Date(o.createdAt).toISOString(), o.name, o.phone, dirName(o), o.mobile, o.network, o.amountIn, o.fee, o.rate, o.amountOut, o.destination, ST[o.status][0], o.note]));
+  const blob = new Blob(["\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tamal-dalabaad.csv"; a.click();
+}
+function openAdminOrder(key) {
+  const o = A.orders.find((x) => x.key === key); if (!o) return;
+  const buy = o.dir === "buy", cur = buy ? "USD" : "USDT";
+  const hist = (o.history || []).map((h) => `${fmtDate(h.t)}: ${ST[h.s][0]}`).join(" · ");
+  sheet(`<h3>Dalab ${esc(o.id)} ${chip(o.status)}</h3>
+    <div class="rows">
+      ${cr("Magac", o.name)}${cr("Lambar", o.phone)}
+      <div class="r"><span>Taariikh</span><b>${fmtDate(o.createdAt)}</b></div>
+      <div class="r"><span>Jihada</span><b>${dirName(o)}</b></div>
+      <div class="r"><span>Qaabka</span><b>${esc(o.mobile)} · ${esc(o.network)}</b></div>
+      <div class="r"><span>Wuxuu bixiyay</span><b>${fmt(o.amountIn, cur)}</b></div>
+      <div class="r"><span>Khidmad (${Number(o.feePct).toFixed(2)}%)</span><b>${fmt(o.fee, cur)}</b></div>
+      <div class="r"><span>Qiimaha</span><b>1 USDT = $ ${Number(o.rate).toFixed(2)}</b></div>
+      <div class="r"><span>Wuxuu helayaa</span><b>${outText(o)}</b></div>
+      ${cr("Laga diray (" + esc(buy ? o.mobile : o.network) + ")", o.source || "—")}
+      ${cr("Loo dirayo (" + esc(buy ? o.network : o.mobile) + ")", o.destination)}
+    </div>
+    <div class="copyrow"><a class="btn sm ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${waNum(o.phone)}">WhatsApp macmiilka</a></div>
+    <label class="fl" for="areason" style="margin-top:16px">Fariinta macmiilka / sababta (macmiilku wuu arkaa)</label><textarea class="txt" id="areason" placeholder="Ikhtiyaari">${esc(o.reason || "")}</textarea>
+    <label class="fl" for="anote" style="margin-top:12px">Qoraal gudaha (macmiilku ma arko)</label><textarea class="txt" id="anote">${esc(o.note)}</textarea>
+    <div class="btnrow">
+      <button class="btn" data-st="pending">Sugaya (5 daqiiqo cusub)</button><button class="btn" data-st="paid">Hubinaya</button>
+      <button class="btn ok" data-st="completed">Aqbal / Dhammaystir</button><button class="btn bad" data-st="rejected">Diid</button></div>
+    <p class="hint" style="margin-top:14px">${esc(hist)}</p>
+    <button class="go alt" id="closeA">Xidh</button>`);
+  $("#closeA").onclick = closeSheet;
+  document.querySelectorAll("[data-st]").forEach((b) => b.onclick = async () => {
+    const st = b.dataset.st;
+    o.note = $("#anote").value; o.reason = $("#areason").value.trim(); o.status = st;
+    (o.history = o.history || []).push({ t: Date.now(), s: st });
+    if (st === "pending") o.expiresAt = Date.now() + 5 * 60 * 1000;
+    o.msg = MSG[st] ? { kind: MSG[st][0], text: MSG[st][1](o, o.reason), t: Date.now(), read: false } : null;
+    await Store.set(o.key, o); closeSheet(); renderAdmin(); toast("La kaydiyay, macmiilka waa loo diray fariin");
+  });
+}
+async function openKyc(p) {
+  const c = A.custs.find((x) => x.phone && norm(x.phone) === p), k = A.kycs[p], L = A.links[p] || { mobiles: [], wallets: [] };
+  const img = await Store.get(`kycimg:${p}`);
+  const mine = A.orders.filter((o) => norm(o.phone) === p);
+  const mob = L.mobiles.map((m) => cr(esc(m.method) + (m.name ? " · " + esc(m.name) : ""), m.number)).join("") || '<div class="r"><span>Mobile money</span><b>Ma jiro</b></div>';
+  const wal = L.wallets.map((w) => cr(esc(w.network) + (w.label ? " · " + esc(w.label) : ""), w.address)).join("") || '<div class="r"><span>Crypto</span><b>Ma jiro</b></div>';
+  const seen = new Set(), used = [];
+  mine.forEach((o) => {
+    const buy = o.dir === "buy";
+    [["Laga diray", o.source, buy ? o.mobile : o.network], ["Loo diray", o.destination, buy ? o.network : o.mobile]].forEach(([role, val, via]) => {
+      const key = role + "|" + val; if (val && !seen.has(key)) { seen.add(key); used.push(cr(`${role} (${esc(via)})`, val)); }
+    });
+  });
+  const kycRows = k ? `${cr("Magaca aqoonsiga", k.name)}<div class="r"><span>Nooca</span><b>${esc(k.type)}</b></div>${cr("Lambarka aqoonsiga", k.number)}<div class="r"><span>Xaalad KYC</span><b>${KYC_ST[k.status][0]}</b></div>` : '<div class="r"><span>KYC</span><b>Lama dhiibin</b></div>';
+  const imgs = img ? `<h2 class="sec" style="margin-top:16px">Sawirada xaqiijinta</h2><div class="kimgs">
+      <figure><img src="${img.id}" alt="Sawirka aqoonsiga"><figcaption>Aqoonsiga · <a download="aqoonsi-${p}.jpg" href="${img.id}">Soo deji</a></figcaption></figure>
+      <figure><img src="${img.self}" alt="Sawirka macmiilka"><figcaption>Macmiilka · <a download="macmiil-${p}.jpg" href="${img.self}">Soo deji</a></figcaption></figure></div>
+      <p class="hint">Taabo sawirka si aad u weyniso.</p>` : "";
+  sheet(`<h3>${esc(c ? c.name : "")}</h3>
+    <div class="rows">${cr("Lambar", c ? c.phone : "")}${kycRows}</div>
+    ${imgs}
+    <h2 class="sec" style="margin-top:16px">Akoonada xidhan</h2><div class="rows">${mob}${wal}</div>
+    ${used.length ? `<h2 class="sec" style="margin-top:16px">Waxay isticmaaleen (dalabaadka)</h2><div class="rows">${used.join("")}</div>` : ""}
+    <div class="btnrow">${k ? '<button class="btn ok" id="kOk">Xaqiiji KYC</button><button class="btn bad" id="kNo">Diid KYC</button>' : ""}<button class="btn ghost" id="rpw">Beddel erayga sirta ah</button></div>
+    <button class="go alt" id="closeK">Xidh</button>`);
+  $("#closeK").onclick = closeSheet;
+  const set = async (st) => { k.status = st; await Store.set(`kyc:${p}`, k); closeSheet(); await adminLoad(); renderAdmin(); toast("La kaydiyay"); };
+  if ($("#kOk")) { $("#kOk").onclick = () => set("verified"); $("#kNo").onclick = () => set("rejected"); }
+  $("#rpw").onclick = () => openReset(p);
+}
+function openReset(p) {
+  sheet(`<h3>Beddel erayga sirta ah ee macmiilka</h3>
+    <label class="fl" for="np">Eray sir ah oo cusub</label><input class="inp" id="np">
+    <p class="hint">U sheeg macmiilka; wuxuu ku beddeli karaa Account-kiisa.</p>
+    <p class="err" id="npE"></p>
+    <button class="go ready" id="npS" style="margin-top:8px">Kaydi</button><button class="go alt" id="npC">Ka noqo</button>`);
+  $("#npC").onclick = closeSheet;
+  $("#npS").onclick = async () => {
+    const v = $("#np").value;
+    if (v.length < 6) return ($("#npE").textContent = "Ugu yaraan 6 xaraf.");
+    try { await API.call("POST", "/api/admin/reset", { phone: p, password: v }); closeSheet(); toast("Erayga sirta ah waa la beddelay"); }
+    catch (e) { $("#npE").textContent = e.message; }
+  };
+}
+async function saveRates() {
+  const buy = num($("#qBuy").value), sell = num($("#qSell").value), fee = num($("#qFee").value);
+  if (buy <= 0 || sell <= 0 || fee < 0 || fee >= 100) return toast("Hubi qiimaha iyo khidmadda");
+  const S = { ...(await loadSettings()), buyRate: buy, sellRate: sell, feePct: fee, ratesAt: Date.now() };
+  await Store.set("settings", S); A.S = S; renderAdmin(); toast("Qiimaha waa la cusboonaysiiyay");
+}
+async function saveSettings() {
+  const buy = num($("#sBuy").value), sell = num($("#sSell").value), fee = num($("#sFee").value), min = num($("#sMin").value), max = num($("#sMax").value);
+  if (buy <= 0 || sell <= 0 || fee < 0 || fee >= 100) return toast("Hubi qiimaha iyo khidmadda");
+  if (min < 0 || max <= min) return toast("Hubi xadka ugu yar iyo ugu badan");
+  const receive = {};
+  METHODS.forEach((m, i) => receive[m] = $("#r" + i).value.trim());
+  NETS.forEach((n, i) => receive[n] = $("#n" + i).value.trim());
+  const ussd = {}; METHODS.forEach((m, i) => ussd[m] = $("#u" + i).value.trim());
+  const cur = await loadSettings(), changed = buy !== cur.buyRate || sell !== cur.sellRate || fee !== cur.feePct;
+  const theme = { brand: $("#tBrand").value.trim() || DEFAULTS.theme.brand, logo: logoPending === null ? (cur.theme.logo || "") : logoPending, blue: $("#tBlue").value, green: $("#tGreen").value, hdr: $("#tHdr").value };
+  const welcome = { title: $("#wTitle").value.trim() || DEFAULTS.welcome.title, text: $("#wText").value.trim() || DEFAULTS.welcome.text };
+  const S = { ...cur, buyRate: buy, sellRate: sell, feePct: fee, minUsd: min, dailyMaxUsd: max, ratesAt: changed ? Date.now() : cur.ratesAt, whatsapp: norm($("#sWa").value) || DEFAULTS.whatsapp, phone: $("#sPh").value.trim(), hours: $("#sHr").value.trim(), receive, ussd, theme, welcome };
+  await Store.set("settings", S); A.S = S; logoPending = null; applyTheme(S);
+  const np = $("#sPass").value;
+  if (np) { if (np.length < 8) return toast("Erayga sirta ah ugu yaraan 8 xaraf"); try { await API.call("POST", "/api/admin/password", { password: np }); } catch (e) { return toast(e.message); } }
+  toast("Isbeddellada waa la kaydiyay");
+}
+
+
+/* ---------- start: macmiilka caadi ahaan; maamulka kaliya URL-ka sirta ah ---------- */
+async function adminBoot() {
+  document.body.className = "admin";
+  API.onAuthFail = () => adminLogout();
+  API.token = sessionStorage.getItem("atk") || "";
+  if (API.token) { try { await API.call("GET", "/api/admin/me"); A.authed = true; } catch (e) { API.token = ""; sessionStorage.removeItem("atk"); } }
+  adminStart();
+}
+async function boot() {
+  if (location.hash === ADMIN_ROUTE) return adminBoot();
+  document.body.className = "cust";
+  C.S = await loadSettings(); applyTheme(C.S); document.title = C.S.theme.brand;
+  await custStart();
+}
+window.addEventListener("hashchange", () => location.reload());
+boot();
+</script>
+</body>
+</html>
